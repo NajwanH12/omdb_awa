@@ -15,7 +15,7 @@
   <!-- Template CSS -->
   <link rel="stylesheet" href="{{ asset('assets/css/style.css')}}">
   <link rel="stylesheet" href="{{ asset('assets/css/components.css')}}">
-
+</head>
 <body>
   <div id="app">
     <section class="section">
@@ -52,7 +52,7 @@
                     @csrf
                   <div class="form-group">
                     <label for="email">{{__('messages.email') }}</label>
-                    <input type="email" class="form-control" name="email" tabindex="1">
+                    <input id="email" type="email" class="form-control" name="email" tabindex="1" required>
                     @error('email')
                         <span class="text-sm text-danger">{{ $message }}</span>
                     @enderror
@@ -60,13 +60,10 @@
 
                   <div class="form-group">
                     <div class="d-block">
-                    	<label for="password" class="control-label">{{__('messages.password') }}</label>
+                     	<label for="password" class="control-label">{{__('messages.password') }}</label>
                     </div>
-                    @csrf
-                    <input type="password" class="form-control" name="password" tabindex="2">
-                    @error('password')
-                        <span class="text-sm text-danger">{{ $message }}</span>
-                    @enderror
+                    <input id="password" type="password" class="form-control" name="password" tabindex="2" required>                    @error('password')
+                        <span class="text-sm text-danger">{{ $message }}</span>                    @enderror
                   </div>
 
                   <div class="form-group">
